@@ -35,6 +35,7 @@ TAG_MODULES = [
     'analytical.olark',
     'analytical.optimizely',
     'analytical.performable',
+    'analytical.plausible',
     'analytical.rating_mailru',
     'analytical.snapengage',
     'analytical.spring_metrics',
