@@ -2,6 +2,7 @@
 Matomo template tags and filters.
 """
 
+import json
 import re
 from collections import namedtuple
 from itertools import chain
@@ -46,6 +47,7 @@ VARIABLE_CODE = (
 )
 IDENTITY_CODE = '_paq.push(["setUserId", "%(userid)s"]);'
 DISABLE_COOKIES_CODE = "_paq.push(['disableCookies']);"
+COMMAND_CODE = '_paq.push(%(command)s);'
 
 GIVE_CONSENT_CLASS = 'matomo_give_consent'
 REMOVE_CONSENT_CLASS = 'matomo_remove_consent'
@@ -93,6 +95,10 @@ def matomo(parser, token):
     ``(index, name, value[, scope])`` where scope may be ``'page'``
     (default) or ``'visit'``.  Index should be an integer and the
     other parameters should be strings.
+
+    Custom ``_paq`` commands can be passed in the ``matomo_commands``
+    context variable as an iterable of command sequences, e.g.
+    ``[('setDocumentTitle', '404/URL = /missing'), ['trackGoal', 1]]``.
     """
     bits = token.split_contents()
     if len(bits) > 1:
@@ -130,6 +136,11 @@ class MatomoNode(Node):
 
         if getattr(settings, 'MATOMO_ASK_FOR_CONSENT', False):
             commands.append(ASK_FOR_CONSENT_CODE)
+
+        custom_commands = context.get('matomo_commands') or ()
+        for command in custom_commands:
+            serialized = json.dumps(list(command)).replace('</', '<\\/')
+            commands.append(COMMAND_CODE % {'command': serialized})
 
         userid = get_identity(context, 'matomo')
         if userid is not None:

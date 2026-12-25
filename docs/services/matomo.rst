@@ -109,6 +109,31 @@ in :file:`settings.py`.
 .. _`custom variables`: http://developer.matomo.org/guides/tracking-javascript-guide#custom-variables
 
 
+.. _matomo-custom-commands:
+
+Custom commands
+---------------
+
+If you need to push arbitrary ``_paq`` commands before ``trackPageView`` (for
+example to `track 404 pages`_ or goals), pass the ``matomo_commands`` context
+variable when rendering your template. It should be an iterable of command
+sequences (tuples or lists)::
+
+    context = Context({
+        'matomo_commands': [
+            ('setDocumentTitle', '404/URL = /missing'),
+            ('trackGoal', 1),
+        ]
+    })
+    return some_template.render(context)
+
+Each command is JSON-serialized into ``_paq.push([...]);`` and emitted prior
+to ``_paq.push(['trackPageView']);``. Closing script sequences (``</``) are
+escaped as ``<\/`` for safe inline rendering.
+
+.. _`track 404 pages`: https://matomo.org/faq/how-to/faq_60/
+
+
 .. _matomo-user-tracking:
 
 User tracking

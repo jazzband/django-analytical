@@ -169,6 +169,45 @@ class MatomoTagTestCase(TagTestCase):
         r = MatomoNode().render(Context({}))
         self.assertTrue("_paq.push(['requireConsent']);" in r, r)
 
+    def test_custom_commands(self):
+        context = Context(
+            {
+                'matomo_commands': [
+                    ('setDocumentTitle', '404/URL = /missing'),
+                    ['trackGoal', 1],
+                    ('enableHeartBeatTimer', 15),
+                ]
+            }
+        )
+        r = MatomoNode().render(context)
+        track_page_view_idx = r.index("_paq.push(['trackPageView']);")
+        for cmd_code in [
+            '_paq.push(["setDocumentTitle", "404/URL = /missing"]);',
+            '_paq.push(["trackGoal", 1]);',
+            '_paq.push(["enableHeartBeatTimer", 15]);',
+        ]:
+            assert cmd_code in r
+            assert r.index(cmd_code) < track_page_view_idx
+
+    def test_custom_commands_escapes_closing_script(self):
+        context = Context(
+            {
+                'matomo_commands': [
+                    ('setDocumentTitle', '</script><script>alert(1)</script>'),
+                ]
+            }
+        )
+        r = MatomoNode().render(context)
+        assert (
+            r'_paq.push(["setDocumentTitle", "<\/script><script>alert(1)<\/script>"]);'
+            in r
+        )
+        assert '</script><script>alert(1)</script>' not in r
+
+    def test_custom_commands_none(self):
+        r = MatomoNode().render(Context({'matomo_commands': None}))
+        assert "_paq.push(['trackPageView']);" in r
+
 
 def test_invalid_domain_validation_finishes():
     """Reject long invalid domains without exponential regex backtracking."""
