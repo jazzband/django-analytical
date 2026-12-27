@@ -65,6 +65,7 @@ Currently Supported Services
 * `Olark`_ visitor chat
 * `Optimizely`_ A/B testing
 * `Performable`_ web analytics and landing pages
+* `PostHog`_ product analytics
 * `Matomo (formerly Piwik)`_ open source web analytics
 * `Rating\@Mail.ru`_ web analytics
 * `SnapEngage`_ live chat
@@ -92,6 +93,7 @@ Currently Supported Services
 .. _`Olark`: http://www.olark.com/
 .. _`Optimizely`: http://www.optimizely.com/
 .. _`Performable`: http://www.performable.com/
+.. _`PostHog`: https://posthog.com/
 .. _`Matomo (formerly Piwik)`: https://matomo.org
 .. _`Rating\@Mail.ru`: http://top.mail.ru/
 .. _`SnapEngage`: http://www.snapengage.com/

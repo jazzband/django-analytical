@@ -188,6 +188,10 @@ settings required to enable each service are listed here:
 
     PERFORMABLE_API_KEY = '123abc'
 
+* :doc:`PostHog <services/posthog>`::
+
+    POSTHOG_PROJECT_TOKEN = 'phc_example'
+
 * :doc:`Rating\@Mail.ru <services/rating_mailru>`::
 
     RATING_MAILRU_COUNTER_ID = '1234567'
