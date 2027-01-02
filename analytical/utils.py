@@ -130,7 +130,11 @@ def is_internal_ip(context, prefix=None):
     """
     try:
         request = context['request']
+        # X-Forwarded-For is a comma-separated list of addresses, with
+        # the original client first and each proxy appending its own
+        # address, so only the first entry is the visitor's address.
         remote_ip = request.META.get('HTTP_X_FORWARDED_FOR', '')
+        remote_ip = remote_ip.split(',')[0].strip()
         if not remote_ip:
             remote_ip = request.META.get('REMOTE_ADDR', '')
         if not remote_ip:
