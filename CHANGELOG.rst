@@ -1,5 +1,8 @@
 (unreleased)
 ------------
+* Fix internal IP detection for ``X-Forwarded-For`` headers containing
+  multiple addresses, as sent when a request passes through more than
+  one proxy (Pawan Kumar)
 * Add a configurable system check for referrer policies that prevent Clicky
   domain validation and document a compatible configuration (jihtsan)
 * Avoid exponential backtracking in Matomo domain validation (jihtsan)
