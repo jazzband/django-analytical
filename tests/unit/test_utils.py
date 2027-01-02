@@ -143,6 +143,20 @@ class InternalIpTestCase(TestCase):
         assert is_internal_ip(context)
 
     @override_settings(ANALYTICAL_INTERNAL_IPS=['1.1.1.1'])
+    def test_render_internal_ip_forwarded_for_chain(self):
+        req = HttpRequest()
+        req.META['HTTP_X_FORWARDED_FOR'] = '1.1.1.1, 10.0.0.1'
+        context = Context({'request': req})
+        assert is_internal_ip(context)
+
+    @override_settings(ANALYTICAL_INTERNAL_IPS=['1.1.1.1'])
+    def test_render_external_ip_forwarded_for_chain(self):
+        req = HttpRequest()
+        req.META['HTTP_X_FORWARDED_FOR'] = '2.2.2.2, 1.1.1.1'
+        context = Context({'request': req})
+        assert not is_internal_ip(context)
+
+    @override_settings(ANALYTICAL_INTERNAL_IPS=['1.1.1.1'])
     def test_render_different_internal_ip(self):
         req = HttpRequest()
         req.META['REMOTE_ADDR'] = '2.2.2.2'
